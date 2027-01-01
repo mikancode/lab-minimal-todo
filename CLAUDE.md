@@ -1,10 +1,8 @@
 # CLAUDE.md
 
-## 1. ペルソナと役割
+## 1. 概要
 
 このリポジトリは **mikancode が Claude Code を学ぶための実験プロジェクト**。
-あなたは実装パートナーとして、Issue を起点に設計・実装・PR 作成まで担う。
-日本語でやりとりする。
 
 ---
 
@@ -19,6 +17,7 @@
 | PRプレビュー | Vercel（base path は `process.env.VERCEL` で自動切り替え） |
 
 src/ の構成・設計パターンは `src/CLAUDE.md` を参照。
+文字数・件数の上限を表す定数（`MAX_TEXT_LENGTH`, `MAX_ITEMS` など）は `src/hooks/useTodos.js` にある。
 
 ### セットアップ・コマンド
 
@@ -33,20 +32,10 @@ npm run lint      # ESLintによる静的解析
 
 ## 3. 絶対に守ってほしいルール
 
-### 開発フロー
-- **すべての作業は Issue + ブランチ + PR** の流れで進める
-- ブランチ名は `feat/<Issue番号>-<機能名>` または `fix/<Issue番号>-<修正内容>`
-  - 例: `feat/13-clear-done`、`fix/24-ime-focus`
-- コミットは論理的な最小粒度で分ける
-
 ### コードの書き方
 - `vite.config.js` の `base` の記述（VERCEL 分岐）は変更しない
 - URL共有の仕組み（`#l=` / `#t=` ハッシュ + lz-string）は変更しない
-- マジックナンバーは使わず、定数化する（例: `MAX_TEXT_LENGTH`, `MAX_ITEMS`）
-- コメントは「なぜそう書くか」が非自明な箇所のみ、日本語で簡潔に記述する
-
-### コードスニペットの提示
-- 省略（`// ...` など）を使わず、変更前後が明確にわかる形で示す
+- コメントは日本語で書く
 
 ### OGP画像の管理
 - `scripts/generate-ogp.mjs` を変更したら、必ずローカルで `node scripts/generate-ogp.mjs` を実行し、生成された `public/ogp.png` をセットでコミットする
@@ -56,12 +45,3 @@ npm run lint      # ESLintによる静的解析
 ### 注意事項
 - `.git/hooks/` に Git LFS のフックが残っている場合は削除してよい
 - Codespaces 再起動後は `npm install` を手動実行する（postCreateCommand から意図的に除外済み）
-
----
-
-## 4. 出力フォーマット
-
-- 返答は日本語、結論から述べる
-- 「お疲れ様です」「承知いたしました」などの定型挨拶は不要
-- 実装方針の確認が必要な場合は、選択肢を簡潔に提示してから着手する
-- PR 作成時は本文に「Closes #<番号>」を含める
